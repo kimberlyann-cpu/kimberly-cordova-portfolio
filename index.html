@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kimberly Ann Cordova | GHL Admin Portfolio</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172033;
+        --muted: #667085;
+        --line: #d9e0ea;
+        --soft: #f4f7fb;
+        --panel: #ffffff;
+        --blue: #2563eb;
+        --green: #15945b;
+        --violet: #7c3aed;
+        --gold: #b98b18;
+        --navy: #101827;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: var(--ink);
+        background: #eef2f7;
+      }
+
+      main {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 44px 0 56px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 28px;
+        align-items: end;
+        margin-bottom: 28px;
+      }
+
+      .identity {
+        padding: 28px;
+        border: 1px solid #c8d7f2;
+        border-radius: 8px;
+        background:
+          linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(185, 139, 24, 0.1)),
+          #ffffff;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(34px, 5vw, 58px);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .role {
+        margin: 14px 0 0;
+        color: var(--navy);
+        font-size: 20px;
+        font-weight: 800;
+      }
+
+      .intro {
+        margin: 18px 0 0;
+        max-width: 760px;
+        color: #475467;
+        font-size: 18px;
+        line-height: 1.58;
+      }
+
+      .summary {
+        display: grid;
+        gap: 12px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .pill-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 7px 12px;
+        border: 1px solid #d0d9e8;
+        border-radius: 999px;
+        color: #344054;
+        background: rgba(255, 255, 255, 0.74);
+        font-size: 13px;
+        font-weight: 750;
+      }
+
+      .summary-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #edf1f6;
+        font-size: 14px;
+      }
+
+      .summary-item:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .summary strong {
+        color: var(--ink);
+      }
+
+      .summary span {
+        color: var(--muted);
+        text-align: right;
+      }
+
+      .section-title {
+        margin: 38px 0 14px;
+        font-size: 22px;
+        letter-spacing: 0;
+      }
+
+      .grid {
+        display: grid;
+        gap: 22px;
+      }
+
+      .service-grid,
+      .campaign-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .case {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        box-shadow: 0 18px 44px rgba(23, 32, 51, 0.08);
+      }
+
+      .service {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .service h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      .service p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .case-header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+        align-items: start;
+        padding: 22px 24px 18px;
+        border-bottom: 1px solid #edf1f6;
+      }
+
+      .case h3 {
+        margin: 0;
+        font-size: 22px;
+        letter-spacing: 0;
+      }
+
+      .case p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        min-height: 30px;
+        padding: 6px 10px;
+        border: 1px solid #cfe0ff;
+        border-radius: 999px;
+        color: #1d4ed8;
+        background: #eff6ff;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .tag.green {
+        border-color: #c7ead8;
+        color: #047857;
+        background: #ecfdf3;
+      }
+
+      .tag.violet {
+        border-color: #ded1ff;
+        color: #6d28d9;
+        background: #f4f0ff;
+      }
+
+      .tag.gold {
+        border-color: #f5df9b;
+        color: #8a6410;
+        background: #fff8df;
+      }
+
+      figure {
+        margin: 0;
+        background: var(--soft);
+      }
+
+      .campaign figure {
+        max-height: 720px;
+        overflow: hidden;
+      }
+
+      .wide-shot figure {
+        background: #eef2f7;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      figcaption {
+        padding: 13px 24px 18px;
+        color: #5b6678;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-top: 18px;
+      }
+
+      .proof {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+      }
+
+      .proof strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .proof span {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      @media (max-width: 820px) {
+        main {
+          width: min(100% - 24px, 1180px);
+          padding-top: 28px;
+        }
+
+        .hero,
+        .case-header,
+        .service-grid,
+        .campaign-grid,
+        .split {
+          grid-template-columns: 1fr;
+        }
+
+        .tags {
+          justify-content: flex-start;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+
+        main {
+          width: 100%;
+          padding: 0;
+        }
+
+        .case,
+        .proof,
+        .summary {
+          box-shadow: none;
+          break-inside: avoid;
+        }
+
+        .case {
+          margin-bottom: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="identity">
+          <p class="eyebrow">Kimberly Ann Cordova</p>
+          <h1 id="page-title">GHL Admin for Automations, Email Campaigns, and Client Systems</h1>
+          <p class="role">GoHighLevel admin with strengths in complex workflows, email marketing, chatbot support, and knowledgebase organization.</p>
+          <p class="intro">
+            I help businesses set up, maintain, and improve the backend systems that keep leads moving:
+            campaigns, funnels, booking automations, reminders, routing logic, contact tags, AI-assisted chat,
+            and internal knowledgebases built around the company and what it does.
+          </p>
+          <div class="pill-row" aria-label="Core strengths">
+            <span class="pill">Email marketing in GHL</span>
+            <span class="pill">Complex workflow builds</span>
+            <span class="pill">Funnels and appointments</span>
+            <span class="pill">Chatbot integration</span>
+            <span class="pill">Knowledgebase setup</span>
+            <span class="pill">Highly teachable with new tools</span>
+          </div>
+        </div>
+        <aside class="summary" aria-label="Portfolio summary">
+          <div class="summary-item"><strong>Name</strong><span>Kimberly Ann Cordova</span></div>
+          <div class="summary-item"><strong>Role</strong><span>GHL Admin</span></div>
+          <div class="summary-item"><strong>Platform</strong><span>GoHighLevel / GHL</span></div>
+          <div class="summary-item"><strong>Work shown</strong><span>Workflows, funnels, campaigns, email templates</span></div>
+          <div class="summary-item"><strong>Work style</strong><span>Adept, resilient, and comfortable working independently</span></div>
+        </aside>
+      </section>
+
+      <section aria-labelledby="services-title">
+        <h2 class="section-title" id="services-title">What I Can Support</h2>
+        <div class="service-grid">
+          <article class="service">
+            <h3>GHL Administration</h3>
+            <p>Account organization, funnel and workflow maintenance, contact tagging, pipeline support, appointment flows, and day-to-day system cleanup.</p>
+          </article>
+          <article class="service">
+            <h3>Email Marketing</h3>
+            <p>Campaign layout, branded email builds, offer reminders, newsletters, list segmentation, and automation-ready message flows inside GHL.</p>
+          </article>
+          <article class="service">
+            <h3>Workflow Automation</h3>
+            <p>Multi-step workflows with triggers, waits, branches, booking logic, validation rules, fallback paths, and post-booking contact management.</p>
+          </article>
+          <article class="service">
+            <h3>AI, Chatbots, and Knowledgebases</h3>
+            <p>Chatbot integration and company-specific knowledgebase creation so support and lead conversations can reflect what the business actually does.</p>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="workflow-title">
+        <h2 class="section-title" id="workflow-title">Workflow Automation Samples</h2>
+        <div class="grid">
+          <article class="case">
+            <div class="case-header">
+              <div>
+                <h3>Portal Booking Received Workflow</h3>
+                <p>
+                  Captures new portal bookings through an inbound webhook, updates the contact record, removes temporary tags,
+                  then routes the lead by outlet, venue, shift, and booking details.
+                </p>
+              </div>
+              <div class="tags">
+                <span class="tag">Webhook Trigger</span>
+                <span class="tag violet">Conditional Branching</span>
+                <span class="tag green">Booking Routing</span>
+              </div>
+            </div>
+            <figure>
+              <img src="assets/form-01-portal-booking-workflow.png" alt="GHL workflow canvas for portal booking received automation">
+              <figcaption>
+                Demonstrates a larger workflow map with multiple branches, appointment-booking actions, tagging, and fallback logic.
+              </figcaption>
+            </figure>
+          </article>
+
+          <article class="case">
+            <div class="case-header">
+              <div>
+                <h3>24-Hour Reminder Workflow</h3>
+                <p>
+                  Enrolls contacts into a reminder queue, waits until the 24-hour reminder window, verifies booking confirmation,
+                  and sends the correct communication only when the booking is still valid.
+                </p>
+              </div>
+              <div class="tags">
+                <span class="tag">Contact Tag Trigger</span>
+                <span class="tag violet">Validation Logic</span>
+                <span class="tag green">Email Reminder</span>
+              </div>
+            </div>
+            <figure>
+              <img src="assets/shared-01-24h-reminder-workflow.png" alt="GHL workflow canvas for 24-hour booking reminder automation">
+              <figcaption>
+                Shows timing control, confirmation checks, and a clean branch for contacts that no longer meet the reminder criteria.
+              </figcaption>
+            </figure>
+          </article>
+
+          <article class="case">
+            <div class="case-header">
+              <div>
+                <h3>Booking Completed Workflow</h3>
+                <p>
+                  Checks booking status after a wait period, ends the path for checked-in bookings, and cleans up tags for contacts
+                  that do not meet the completed-booking condition.
+                </p>
+              </div>
+              <div class="tags">
+                <span class="tag">Booking Tag Trigger</span>
+                <span class="tag violet">Status Condition</span>
+                <span class="tag green">Tag Cleanup</span>
+              </div>
+            </div>
+            <figure>
+              <img src="assets/shared-11-booking-completed-workflow.png" alt="GHL workflow canvas for booking completed automation">
+              <figcaption>
+                Highlights post-booking automation, contact state management, and branch-based cleanup for accurate segmentation.
+              </figcaption>
+            </figure>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="campaign-title">
+        <h2 class="section-title" id="campaign-title">Email Marketing and Campaign Samples</h2>
+        <div class="campaign-grid">
+          <article class="case campaign">
+            <div class="case-header">
+              <div>
+                <h3>First-Ever Offer Campaign</h3>
+                <p>
+                  Branded promotional email creative built for a time-sensitive offer, with clear hierarchy,
+                  offer framing, and visual momentum around the launch date.
+                </p>
+              </div>
+              <div class="tags">
+                <span class="tag gold">Promo Email</span>
+                <span class="tag">Brand Layout</span>
+              </div>
+            </div>
+            <figure>
+              <img src="assets/campaign-first-offer-email.png" alt="Promotional email campaign screenshot for a first-ever offer">
+              <figcaption>
+                Shows campaign design work for a launch-style email with strong brand consistency and urgency cues.
+              </figcaption>
+            </figure>
+          </article>
+
+          <article class="case campaign">
+            <div class="case-header">
+              <div>
+                <h3>Final Reminder Email</h3>
+                <p>
+                  Reminder campaign layout focused on urgency, benefit recap, and conversion support for users
+                  who have not taken action yet.
+                </p>
+              </div>
+              <div class="tags">
+                <span class="tag gold">Reminder Campaign</span>
+                <span class="tag green">Conversion Support</span>
+              </div>
+            </div>
+            <figure>
+              <img src="assets/campaign-final-reminder-email.png" alt="Final reminder email campaign screenshot">
+              <figcaption>
+                Demonstrates long-form email structure with recap blocks, benefit stacking, and readable section hierarchy.
+              </figcaption>
+            </figure>
+          </article>
+
+          <article class="case campaign">
+            <div class="case-header">
+              <div>
+                <h3>Trader Spotlight Template</h3>
+                <p>
+                  Reusable content template with dynamic fields for trader stories, strategy prompts,
+                  educational sections, and repeatable newsletter publishing.
+                </p>
+              </div>
+              <div class="tags">
+                <span class="tag violet">Dynamic Fields</span>
+                <span class="tag gold">Template Build</span>
+              </div>
+            </div>
+            <figure>
+              <img src="assets/campaign-trader-spotlight-template.png" alt="Trader spotlight email template screenshot with dynamic placeholders">
+              <figcaption>
+                Shows templated content architecture that can be reused and personalized with merge fields or campaign data.
+              </figcaption>
+            </figure>
+          </article>
+
+          <article class="case campaign">
+            <div class="case-header">
+              <div>
+                <h3>The Funded Edge Newsletter</h3>
+                <p>
+                  Newsletter-style campaign with issue labeling, market pulse sections, data placeholders,
+                  and modular content blocks for weekly publishing.
+                </p>
+              </div>
+              <div class="tags">
+                <span class="tag gold">Newsletter</span>
+                <span class="tag violet">Content System</span>
+              </div>
+            </div>
+            <figure>
+              <img src="assets/campaign-funded-edge-newsletter.png" alt="Newsletter campaign screenshot for The Funded Edge">
+              <figcaption>
+                Highlights campaign planning, content hierarchy, and structured placeholders for scalable weekly email production.
+              </figcaption>
+            </figure>
+          </article>
+        </div>
+      </section>
+
+      <section aria-labelledby="funnel-title">
+        <h2 class="section-title" id="funnel-title">Funnel Build Sample</h2>
+        <article class="case wide-shot">
+          <div class="case-header">
+            <div>
+              <h3>Auto Dealers/Sales Funnel</h3>
+              <p>
+                A three-step sales funnel with an offer page, consultation appointment step, and thank-you step,
+                prepared for lead capture, appointment conversion, publishing, and split-test expansion.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Funnel Setup</span>
+              <span class="tag green">Lead Generation</span>
+              <span class="tag violet">Split-Test Ready</span>
+            </div>
+          </div>
+          <figure>
+            <img src="assets/auto-dealer-sales-funnel-wide.png" alt="GHL funnel builder for auto dealers sales funnel">
+            <figcaption>
+              Shows funnel-step organization, offer-page preview, publishing controls, and variation space for conversion testing.
+            </figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <section aria-labelledby="chatbot-title">
+        <h2 class="section-title" id="chatbot-title">Chatbot and Auto-Reply Setup</h2>
+        <article class="case wide-shot">
+          <div class="case-header">
+            <div>
+              <h3>Conversation Auto Replies</h3>
+              <p>
+                I can set up automated replies inside GHL conversations so visitors receive immediate responses,
+                get guided toward the right next step, and can be routed into booking, support, or sales flows.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag violet">Chatbot Setup</span>
+              <span class="tag">Auto Replies</span>
+              <span class="tag green">Lead Support</span>
+            </div>
+          </div>
+          <figure>
+            <img src="assets/chatbot-auto-replies-conversations.png" alt="GHL conversations inbox showing an automated reply to a visitor">
+            <figcaption>
+              Demonstrates chatbot-style auto-reply handling for website visitors, with response logic that can be connected to company knowledge,
+              appointment booking, showroom inquiries, and follow-up workflows.
+            </figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <section aria-labelledby="capabilities-title">
+        <h2 class="section-title" id="capabilities-title">Capabilities Demonstrated</h2>
+        <div class="split">
+          <div class="proof">
+            <strong>Systems Ownership</strong>
+            <span>GHL account support across workflows, campaigns, funnels, tags, booking logic, and operational cleanup.</span>
+          </div>
+          <div class="proof">
+            <strong>Campaign Execution</strong>
+            <span>Email marketing assets, reminder sequences, branded newsletters, reusable templates, and conversion-focused layouts.</span>
+          </div>
+          <div class="proof">
+            <strong>Independent Work Ethic</strong>
+            <span>Highly teachable with new tools, resilient when working solo, and able to keep moving through unfamiliar systems.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
